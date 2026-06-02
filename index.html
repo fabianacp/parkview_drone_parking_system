@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ParkView — Miami Design District</title>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@100;300;400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:         #16181F;
+    --bg-card:    #1E2128;
+    --bg-panel:   #23262F;
+    --gold:       #C9A44A;
+    --gold-light: #E8C96A;
+    --gold-dim:   #7A6228;
+    --teal:       #2A8A96;
+    --teal-light: #3EC6D4;
+    --teal-dim:   #1A5560;
+    --orange:     #C4622D;
+    --orange-light:#E07840;
+    --cream:      #F0EBE1;
+    --cream-dim:  #A89E8E;
+    --green:      #4AAD72;
+    --green-dim:  #2A6642;
+    --red:        #C44A3A;
+    --red-dim:    #6E2A22;
+    --border:     rgba(201,164,74,0.25);
+    --font-deco:  'Poiret One', serif;
+    --font-head:  'Josefin Sans', sans-serif;
+    --font-body:  'Jost', sans-serif;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── ART DECO HEADER ── */
+  header {
+    background: linear-gradient(180deg, #0E1016 0%, #16181F 100%);
+    border-bottom: 1px solid var(--gold-dim);
+    padding: 0 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-deco {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    opacity: 0.07;
+  }
+
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .logo-eyebrow {
+    font-family: var(--font-head);
+    font-weight: 300;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .logo-title {
+    font-family: var(--font-deco);
+    font-size: 2.1rem;
+    letter-spacing: 0.12em;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .logo-title span { color: var(--gold); }
+
+  .logo-sub {
+    font-family: var(--font-head);
+    font-weight: 100;
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    color: var(--cream-dim);
+    text-transform: uppercase;
+    margin-top: 0.1rem;
+  }
+
+  /* deco divider lines */
+  .deco-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold);
+  }
+  .deco-rule .line { flex:1; height:1px; background: var(--gold); opacity:0.4; }
+  .deco-rule .diamond {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .hstat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.15rem;
+  }
+
+  .hstat-val {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .hstat-val.green { color: var(--green); }
+  .hstat-val.red   { color: var(--red); }
+  .hstat-val.teal  { color: var(--teal-light); }
+
+  .hstat-label {
+    font-family: var(--font-head);
+    font-weight: 300;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    color: var(--cream-dim);
+    text-transform: uppercase;
+  }
+
+  .hstat-divider {
+    width: 1px;
+    height: 2.5rem;
+    background: var(--border);
+  }
+
+  /* ── TABS ── */
+  nav.tabs {
+    background: #12141A;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .tabs-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    padding: 0 2rem;
+  }
+
+  .tab-btn {
+    padding: 0.9rem 1.8rem;
+    background: none;
+    border: none;
+    color: var(--cream-dim);
+    font-family: var(--font-head);
+    font-weight: 400;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 1.8rem; right: 1.8rem;
+    height: 2px;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .tab-btn:hover { color: var(--cream); }
+  .tab-btn.active { color: var(--gold-light); }
+  .tab-btn.active::after { opacity: 1; }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── SECTION HEADING ── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-head h2 {
+    font-family: var(--font-deco);
+    font-size: 1.3rem;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+  }
+
+  .section-head .badge {
+    font-family: var(--font-head);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 2px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.5rem;
+    position: relative;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.5;
+  }
+
+  .card-title {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  /* ── GRID LAYOUTS ── */
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5,1fr); gap: 1rem; margin-bottom: 1.5rem; }
+
+  /* ── STAT CARDS ── */
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card .corner-deco {
+    position: absolute;
+    top: 0; right: 0;
+    width: 40px; height: 40px;
+    border-left: 1px solid var(--gold-dim);
+    border-bottom: 1px solid var(--gold-dim);
+    opacity: 0.4;
+  }
+
+  .stat-label {
+    font-family: var(--font-head);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+  }
+
+  .stat-val {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--cream);
+  }
+
+  .stat-val.gold  { color: var(--gold-light); }
+  .stat-val.green { color: var(--green); }
+  .stat-val.red   { color: var(--red); }
+  .stat-val.teal  { color: var(--teal-light); }
+
+  .stat-sub {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    color: var(--cream-dim);
+  }
+
+  /* ── MAP TAB ── */
+  .map-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .map-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.5rem;
+    position: relative;
+  }
+
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.6rem;
+  }
+
+  .map-block {
+    background: var(--bg-panel);
+    border: 1px solid rgba(201,164,74,0.15);
+    border-radius: 2px;
+    padding: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .block-label {
+    font-family: var(--font-head);
+    font-size: 0.5rem;
+    letter-spacing: 0.15em;
+    color: var(--cream-dim);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .spots-row {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+
+  .spot {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+  }
+  .spot.empty    { background: var(--green); box-shadow: 0 0 4px rgba(74,173,114,0.5); }
+  .spot.occupied { background: var(--red); }
+  .spot.unknown  { background: #444; }
+
+  .block-stat {
+    font-family: var(--font-head);
+    font-size: 0.55rem;
+    color: var(--cream-dim);
+    margin-top: 0.2rem;
+  }
+
+  .block-stat span { color: var(--green); font-weight: 600; }
+
+  /* map compass */
+  .map-compass {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold-dim);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .map-compass span {
+    font-family: var(--font-head);
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ── SIDEBAR PANEL ── */
+  .sidebar { display: flex; flex-direction: column; gap: 1rem; }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--cream-dim);
+  }
+
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* occupancy bar */
+  .occ-bar-wrap {
+    background: var(--bg-panel);
+    border-radius: 2px;
+    height: 6px;
+    overflow: hidden;
+    margin: 0.4rem 0;
+  }
+
+  .occ-bar {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--green), var(--orange));
+    transition: width 0.3s;
+  }
+
+  .occ-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-head);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--cream-dim);
+  }
+
+  /* ── DRONE FLEET TAB ── */
+  .drone-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .drone-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .drone-card.active   { border-color: var(--teal-dim); }
+  .drone-card.charging { border-color: var(--gold-dim); }
+  .drone-card.offline  { border-color: var(--red-dim); opacity: 0.6; }
+
+  .drone-id {
+    font-family: var(--font-deco);
+    font-size: 1.4rem;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .drone-status {
+    font-family: var(--font-head);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 0.8rem;
+  }
+
+  .status-active   { background: var(--teal-dim);   color: var(--teal-light); }
+  .status-charging { background: rgba(201,164,74,0.15); color: var(--gold); }
+  .status-offline  { background: var(--red-dim);    color: #E08070; }
+
+  .drone-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .drone-meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    color: var(--cream-dim);
+  }
+
+  .drone-meta-row span:last-child { color: var(--cream); font-weight: 500; }
+
+  .battery-bar {
+    background: var(--bg-panel);
+    border-radius: 1px;
+    height: 4px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+  }
+
+  .battery-fill {
+    height: 100%;
+    border-radius: 1px;
+    transition: width 0.3s;
+  }
+
+  .battery-fill.high { background: var(--green); }
+  .battery-fill.mid  { background: var(--gold); }
+  .battery-fill.low  { background: var(--red); }
+
+  /* ── ANALYTICS TAB ── */
+  .chart-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  svg.chart { width: 100%; overflow: visible; }
+
+  .chart-label {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  /* ── PREDICTIONS TAB ── */
+  .pred-timeline {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-end;
+    padding: 1rem 0;
+  }
+
+  .pred-bar-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .pred-bar-outer {
+    width: 100%;
+    height: 120px;
+    background: var(--bg-panel);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .pred-bar-inner {
+    width: 100%;
+    border-radius: 2px 2px 0 0;
+    transition: height 0.4s ease;
+  }
+
+  .pred-time {
+    font-family: var(--font-head);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    color: var(--cream-dim);
+    text-align: center;
+  }
+
+  .pred-pct {
+    font-family: var(--font-head);
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: var(--cream);
+    text-align: center;
+  }
+
+  .pred-bar-inner.low  { background: var(--green); }
+  .pred-bar-inner.mid  { background: var(--gold); }
+  .pred-bar-inner.high { background: var(--orange); }
+  .pred-bar-inner.full { background: var(--red); }
+
+  .pred-now-label {
+    font-family: var(--font-head);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  /* ── SETTINGS TAB ── */
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .settings-group {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.5rem;
+  }
+
+  .settings-group h3 {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(201,164,74,0.07);
+  }
+
+  .setting-row:last-child { border-bottom: none; }
+
+  .setting-key {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--cream-dim);
+  }
+
+  .setting-val {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .toggle {
+    width: 32px; height: 18px;
+    background: var(--teal);
+    border-radius: 9px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 16px;
+    width: 14px; height: 14px;
+    background: white;
+    border-radius: 50%;
+  }
+
+  .toggle.off {
+    background: #444;
+  }
+
+  .toggle.off::after { left: 2px; }
+
+  /* ── FOOTER STATUS BAR ── */
+  footer {
+    background: #0E1016;
+    border-top: 1px solid var(--border);
+    padding: 0.6rem 2rem;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 100;
+  }
+
+  .footer-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-item {
+    font-family: var(--font-head);
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    color: var(--cream-dim);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .footer-item .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  .footer-item .dot.orange { background: var(--orange); animation: none; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+  /* ── ART DECO GEOMETRIC ACCENT ── */
+  .deco-chevron {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+  }
+
+  .deco-chevron span {
+    display: block;
+    width: 6px; height: 6px;
+    border-top: 1.5px solid var(--gold-dim);
+    border-right: 1.5px solid var(--gold-dim);
+    transform: rotate(45deg);
+  }
+
+  .sunburst {
+    width: 60px; height: 60px;
+    position: absolute;
+    opacity: 0.06;
+  }
+
+  /* model metrics styles */
+  .metric-block {
+    background: var(--bg-panel);
+    border-radius: 3px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .metric-big {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.8rem;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .metric-name {
+    font-family: var(--font-head);
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+  }
+
+  .progress-wrap {
+    background: var(--bg-panel);
+    border-radius: 2px;
+    height: 6px;
+    overflow: hidden;
+    margin: 0.6rem 0 0.3rem;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-head);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    color: var(--cream-dim);
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════ -->
+<header>
+  <!-- Art Deco geometric background -->
+  <svg class="header-deco" viewBox="0 0 1400 90" preserveAspectRatio="xMidYMid slice">
+    <!-- Sunburst left -->
+    <g transform="translate(80,45)">
+      <line x1="0" y1="-40" x2="0" y2="40" stroke="#C9A44A" stroke-width="1"/>
+      <line x1="-40" y1="0" x2="40" y2="0" stroke="#C9A44A" stroke-width="1"/>
+      <line x1="-28" y1="-28" x2="28" y2="28" stroke="#C9A44A" stroke-width="1"/>
+      <line x1="28" y1="-28" x2="-28" y2="28" stroke="#C9A44A" stroke-width="1"/>
+      <circle cx="0" cy="0" r="12" fill="none" stroke="#C9A44A" stroke-width="1"/>
+      <circle cx="0" cy="0" r="4" fill="#C9A44A"/>
+    </g>
+    <!-- Sunburst right -->
+    <g transform="translate(1320,45)">
+      <line x1="0" y1="-40" x2="0" y2="40" stroke="#C9A44A" stroke-width="1"/>
+      <line x1="-40" y1="0" x2="40" y2="0" stroke="#C9A44A" stroke-width="1"/>
+      <line x1="-28" y1="-28" x2="28" y2="28" stroke="#C9A44A" stroke-width="1"/>
+      <line x1="28" y1="-28" x2="-28" y2="28" stroke="#C9A44A" stroke-width="1"/>
+      <circle cx="0" cy="0" r="12" fill="none" stroke="#C9A44A" stroke-width="1"/>
+      <circle cx="0" cy="0" r="4" fill="#C9A44A"/>
+    </g>
+    <!-- chevron pattern center -->
+    <polyline points="680,10 700,30 720,10" fill="none" stroke="#C9A44A" stroke-width="1"/>
+    <polyline points="680,20 700,40 720,20" fill="none" stroke="#C9A44A" stroke-width="0.5" opacity="0.5"/>
+    <polyline points="680,70 700,50 720,70" fill="none" stroke="#C9A44A" stroke-width="1"/>
+    <polyline points="680,80 700,60 720,80" fill="none" stroke="#C9A44A" stroke-width="0.5" opacity="0.5"/>
+    <!-- horizontal deco lines -->
+    <line x1="140" y1="5" x2="600" y2="5" stroke="#C9A44A" stroke-width="0.5"/>
+    <line x1="140" y1="85" x2="600" y2="85" stroke="#C9A44A" stroke-width="0.5"/>
+    <line x1="800" y1="5" x2="1260" y2="5" stroke="#C9A44A" stroke-width="0.5"/>
+    <line x1="800" y1="85" x2="1260" y2="85" stroke="#C9A44A" stroke-width="0.5"/>
+  </svg>
+
+  <div class="header-inner">
+    <div class="logo-block">
+      <span class="logo-eyebrow">Real-Time Occupancy Intelligence</span>
+      <div class="logo-title">Park<span>View</span></div>
+      <span class="logo-sub">Miami Design District &nbsp;·&nbsp; Drone CV System</span>
+    </div>
+
+    <div class="header-stats">
+      <div class="hstat">
+        <span class="hstat-val green">143</span>
+        <span class="hstat-label">Available</span>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat-divider" style="display:none"></div>
+      <div class="hstat">
+        <span class="hstat-val red">89</span>
+        <span class="hstat-label">Occupied</span>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <span class="hstat-val teal">38%</span>
+        <span class="hstat-label">Available</span>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <span class="hstat-val gold">8 / 10</span>
+        <span class="hstat-label">Drones Active</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     TAB NAV
+═══════════════════════════════════════════ -->
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="showTab('map',this)">Live Map</button>
+    <button class="tab-btn" onclick="showTab('fleet',this)">Fleet Status</button>
+    <button class="tab-btn" onclick="showTab('model',this)">Model Performance</button>
+    <button class="tab-btn" onclick="showTab('analytics',this)">Analytics</button>
+    <button class="tab-btn" onclick="showTab('predictions',this)">Predictions</button>
+    <button class="tab-btn" onclick="showTab('settings',this)">Settings</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     MAIN
+═══════════════════════════════════════════ -->
+<main style="padding-bottom: 4rem;">
+
+  <!-- ─── TAB 1: LIVE MAP ─── -->
+  <div class="tab-panel active" id="tab-map">
+
+    <div class="grid-4" style="margin-top:0.5rem">
+      <div class="stat-card">
+        <div class="corner-deco"></div>
+        <span class="stat-label">Total Spots Monitored</span>
+        <span class="stat-val gold">232</span>
+        <span class="stat-sub">Street level, NE 38–43 St corridor</span>
+      </div>
+      <div class="stat-card">
+        <div class="corner-deco"></div>
+        <span class="stat-label">Currently Available</span>
+        <span class="stat-val green">143</span>
+        <span class="stat-sub">+12 from 15 min ago</span>
+      </div>
+      <div class="stat-card">
+        <div class="corner-deco"></div>
+        <span class="stat-label">Occupied</span>
+        <span class="stat-val red">89</span>
+        <span class="stat-sub">Peak zone: NE 41st & 2nd Ave</span>
+      </div>
+      <div class="stat-card">
+        <div class="corner-deco"></div>
+        <span class="stat-label">Last Full Scan</span>
+        <span class="stat-val teal">3m</span>
+        <span class="stat-sub">Ago · Next scan in 1m 42s</span>
+      </div>
+    </div>
+
+    <div class="map-layout">
+      <!-- MAP GRID -->
+      <div class="map-container">
+        <div class="card-title" style="margin-bottom:1.2rem">
+          Design District — Street Parking Grid &nbsp;·&nbsp; NE 38th–43rd St
+        </div>
+        <div class="map-compass"><span>N</span></div>
+
+        <div style="font-family:var(--font-head);font-size:0.55rem;letter-spacing:0.2em;color:var(--gold);margin-bottom:0.8rem;text-transform:uppercase;">
+          ← N Miami Ave &nbsp;|&nbsp; NE 1st Ave &nbsp;|&nbsp; NE 2nd Ave →
+        </div>
+
+        <div class="map-grid">
+          <!-- Block 1 -->
+          <div class="map-block">
+            <div class="block-label">NE 38th · Block A</div>
+            <div class="spots-row">
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot occupied"></div><div class="spot empty"></div>
+              <div class="spot empty"></div><div class="spot occupied"></div>
+              <div class="spot empty"></div><div class="spot empty"></div>
+            </div>
+            <div class="block-stat"><span>6</span> of 8 free</div>
+          </div>
+          <!-- Block 2 -->
+          <div class="map-block">
+            <div class="block-label">NE 38th · Block B</div>
+            <div class="spots-row">
+              <div class="spot occupied"></div><div class="spot occupied"></div>
+              <div class="spot occupied"></div><div class="spot empty"></div>
+              <div class="spot occupied"></div><div class="spot occupied"></div>
+              <div class="spot empty"></div><div class="spot occupied"></div>
+              <div class="spot occupied"></div><div class="spot empty"></div>
+            </div>
+            <div class="block-stat"><span>3</span> of 10 free</div>
+          </div>
+          <!-- Block 3 -->
+          <div class="map-block">
+            <div class="block-label">NE 39th · Block A</div>
+            <div class="spots-row">
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot occupied"></div><div class="spot empty"></div>
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot empty"></div>
+            </div>
+            <div class="block-stat"><span>8</span> of 9 free</div>
+          </div>
+          <!-- Block 4 -->
+          <div class="map-block">
+            <div class="block-label">NE 39th · Block B</div>
+            <div class="spots-row">
+              <div class="spot occupied"></div><div class="spot occupied"></div>
+              <div class="spot empty"></div><div class="spot occupied"></div>
+              <div class="spot occupied"></div><div class="spot occupied"></div>
+              <div class="spot occupied"></div>
+            </div>
+            <div class="block-stat"><span>1</span> of 7 free</div>
+          </div>
+          <!-- Block 5 -->
+          <div class="map-block">
+            <div class="block-label">NE 40th · Block A</div>
+            <div class="spots-row">
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot empty"></div><div class="spot occupied"></div>
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot empty"></div><div class="spot empty"></div>
+            </div>
+            <div class="block-stat"><span>7</span> of 8 free</div>
+          </div>
+          <!-- Block 6 -->
+          <div class="map-block">
+            <div class="block-label">NE 40th · Block B</div>
+            <div class="spots-row">
+              <div class="spot occupied"></div><div class="spot occupied"></div>
+              <div class="spot occupied"></div><div class="spot occupied"></div>
+              <div class="spot empty"></div><div class="spot occupied"></div>
+              <div class="spot occupied"></div><div class="spot occupied"></div>
+              <div class="spot occupied"></div><div class="spot occupied"></div>
+            </div>
+            <div class="block-stat"><span>1</span> of 10 free</div>
+          </div>
+          <!-- Block 7 -->
+          <div class="map-block">
+            <div class="block-label">NE 41st · Block A</div>
+            <div class="spots-row">
+              <div class="spot empty"></div><div class="spot occupied"></div>
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot occupied"></div><div class="spot empty"></div>
+              <div class="spot empty"></div>
+            </div>
+            <div class="block-stat"><span>5</span> of 7 free</div>
+          </div>
+          <!-- Block 8 -->
+          <div class="map-block">
+            <div class="block-label">NE 41st · Block B</div>
+            <div class="spots-row">
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot occupied"></div>
+            </div>
+            <div class="block-stat"><span>8</span> of 9 free</div>
+          </div>
+          <!-- Block 9 -->
+          <div class="map-block">
+            <div class="block-label">NE 42nd · Block A</div>
+            <div class="spots-row">
+              <div class="spot occupied"></div><div class="spot empty"></div>
+              <div class="spot occupied"></div><div class="spot occupied"></div>
+              <div class="spot occupied"></div><div class="spot empty"></div>
+              <div class="spot occupied"></div><div class="spot occupied"></div>
+            </div>
+            <div class="block-stat"><span>2</span> of 8 free</div>
+          </div>
+          <!-- Block 10 -->
+          <div class="map-block">
+            <div class="block-label">NE 42nd · Block B</div>
+            <div class="spots-row">
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot occupied"></div><div class="spot empty"></div>
+              <div class="spot empty"></div><div class="spot occupied"></div>
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot empty"></div>
+            </div>
+            <div class="block-stat"><span>7</span> of 9 free</div>
+          </div>
+          <!-- Block 11 -->
+          <div class="map-block">
+            <div class="block-label">NE 43rd · Block A</div>
+            <div class="spots-row">
+              <div class="spot unknown"></div><div class="spot unknown"></div>
+              <div class="spot unknown"></div><div class="spot unknown"></div>
+              <div class="spot unknown"></div><div class="spot unknown"></div>
+              <div class="spot unknown"></div>
+            </div>
+            <div class="block-stat" style="color:var(--cream-dim)">Scanning…</div>
+          </div>
+          <!-- Block 12 -->
+          <div class="map-block">
+            <div class="block-label">NE 43rd · Block B</div>
+            <div class="spots-row">
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot empty"></div><div class="spot occupied"></div>
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot empty"></div><div class="spot empty"></div>
+              <div class="spot empty"></div><div class="spot empty"></div>
+            </div>
+            <div class="block-stat"><span>9</span> of 10 free</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <div class="card">
+          <div class="card-title">Legend</div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <div class="legend-item">
+              <div class="legend-dot" style="background:var(--green)"></div>
+              Available spot
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:var(--red)"></div>
+              Occupied spot
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:#444"></div>
+              Not yet scanned
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Zone Occupancy</div>
+          <div style="display:flex;flex-direction:column;gap:0.9rem">
+            <div>
+              <div class="occ-label"><span>NE 38th St</span><span style="color:var(--orange)">56%</span></div>
+              <div class="occ-bar-wrap"><div class="occ-bar" style="width:56%"></div></div>
+            </div>
+            <div>
+              <div class="occ-label"><span>NE 39th St</span><span style="color:var(--red)">78%</span></div>
+              <div class="occ-bar-wrap"><div class="occ-bar" style="width:78%"></div></div>
+            </div>
+            <div>
+              <div class="occ-label"><span>NE 40th St</span><span style="color:var(--red)">86%</span></div>
+              <div class="occ-bar-wrap"><div class="occ-bar" style="width:86%"></div></div>
+            </div>
+            <div>
+              <div class="occ-label"><span>NE 41st St</span><span style="color:var(--green)">22%</span></div>
+              <div class="occ-bar-wrap"><div class="occ-bar" style="width:22%"></div></div>
+            </div>
+            <div>
+              <div class="occ-label"><span>NE 42nd St</span><span style="color:var(--orange)">45%</span></div>
+              <div class="occ-bar-wrap"><div class="occ-bar" style="width:45%"></div></div>
+            </div>
+            <div>
+              <div class="occ-label"><span>NE 43rd St</span><span style="color:var(--green)">14%</span></div>
+              <div class="occ-bar-wrap"><div class="occ-bar" style="width:14%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Best Available Now</div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <div class="legend-item" style="justify-content:space-between">
+              <span>NE 41st · Block B</span>
+              <span style="color:var(--green);font-weight:600">8 free</span>
+            </div>
+            <div class="legend-item" style="justify-content:space-between">
+              <span>NE 43rd · Block B</span>
+              <span style="color:var(--green);font-weight:600">9 free</span>
+            </div>
+            <div class="legend-item" style="justify-content:space-between">
+              <span>NE 39th · Block A</span>
+              <span style="color:var(--green);font-weight:600">8 free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TAB 2: FLEET STATUS ─── -->
+  <div class="tab-panel" id="tab-fleet">
+    <div class="grid-4" style="margin-top:0.5rem">
+      <div class="stat-card">
+        <div class="corner-deco"></div>
+        <span class="stat-label">Active Drones</span>
+        <span class="stat-val teal">8</span>
+        <span class="stat-sub">2 on charge rotation</span>
+      </div>
+      <div class="stat-card">
+        <div class="corner-deco"></div>
+        <span class="stat-label">Coverage</span>
+        <span class="stat-val green">92%</span>
+        <span class="stat-sub">of monitored area</span>
+      </div>
+      <div class="stat-card">
+        <div class="corner-deco"></div>
+        <span class="stat-label">Avg Battery</span>
+        <span class="stat-val gold">71%</span>
+        <span class="stat-sub">Fleet average</span>
+      </div>
+      <div class="stat-card">
+        <div class="corner-deco"></div>
+        <span class="stat-label">Detections Today</span>
+        <span class="stat-val">14,832</span>
+        <span class="stat-sub">Across all drones</span>
+      </div>
+    </div>
+
+    <div class="drone-grid">
+      <!-- Drone cards -->
+      <div class="drone-card active">
+        <div class="drone-id">D-01</div>
+        <span class="drone-status status-active">Active</span>
+        <div class="drone-meta">
+          <div class="drone-meta-row"><span>Zone</span><span>NE 38–39 A</span></div>
+          <div class="drone-meta-row"><span>Altitude</span><span>25m</span></div>
+          <div class="drone-meta-row"><span>Speed</span><span>4.2 m/s</span></div>
+          <div class="drone-meta-row"><span>Battery</span><span style="color:var(--green)">84%</span></div>
+        </div>
+        <div class="battery-bar"><div class="battery-fill high" style="width:84%"></div></div>
+      </div>
+
+      <div class="drone-card active">
+        <div class="drone-id">D-02</div>
+        <span class="drone-status status-active">Active</span>
+        <div class="drone-meta">
+          <div class="drone-meta-row"><span>Zone</span><span>NE 38–39 B</span></div>
+          <div class="drone-meta-row"><span>Altitude</span><span>25m</span></div>
+          <div class="drone-meta-row"><span>Speed</span><span>3.9 m/s</span></div>
+          <div class="drone-meta-row"><span>Battery</span><span style="color:var(--green)">76%</span></div>
+        </div>
+        <div class="battery-bar"><div class="battery-fill high" style="width:76%"></div></div>
+      </div>
+
+      <div class="drone-card active">
+        <div class="drone-id">D-03</div>
+        <span class="drone-status status-active">Active</span>
+        <div class="drone-meta">
+          <div class="drone-meta-row"><span>Zone</span><span>NE 40–41 A</span></div>
+          <div class="drone-meta-row"><span>Altitude</span><span>25m</span></div>
+          <div class="drone-meta-row"><span>Speed</span><span>4.5 m/s</span></div>
+          <div class="drone-meta-row"><span>Battery</span><span style="color:var(--gold)">58%</span></div>
+        </div>
+        <div class="battery-bar"><div class="battery-fill mid" style="width:58%"></div></div>
+      </div>
+
+      <div class="drone-card active">
+        <div class="drone-id">D-04</div>
+        <span class="drone-status status-active">Active</span>
+        <div class="drone-meta">
+          <div class="drone-meta-row"><span>Zone</span><span>NE 40–41 B</span></div>
+          <div class="drone-meta-row"><span>Altitude</span><span>30m</span></div>
+          <div class="drone-meta-row"><span>Speed</span><span>4.1 m/s</span></div>
+          <div class="drone-meta-row"><span>Battery</span><span style="color:var(--green)">91%</span></div>
+        </div>
+        <div class="battery-bar"><div class="battery-fill high" style="width:91%"></div></div>
+      </div>
+
+      <div class="drone-card active">
+        <div class="drone-id">D-05</div>
+        <span class="drone-status status-active">Active</span>
+        <div class="drone-meta">
+          <div class="drone-meta-row"><span>Zone</span><span>NE 42–43 A</span></div>
+          <div class="drone-meta-row"><span>Altitude</span><span>25m</span></div>
+          <div class="drone-meta-row"><span>Speed</span><span>3.8 m/s</span></div>
+          <div class="drone-meta-row"><span>Battery</span><span style="color:var(--green)">67%</span></div>
+        </div>
+        <div class="battery-bar"><div class="battery-fill high" style="width:67%"></div></div>
+      </div>
+
+      <div class="drone-card active">
+        <div class="drone-id">D-06</div>
+        <span class="drone-status status-active">Active</span>
+        <div class="drone-meta">
+          <div class="drone-meta-row"><span>Zone</span><span>NE 42–43 B</span></div>
+          <div class="drone-meta-row"><span>Altitude</span><span>25m</span></div>
+          <div class="drone-meta-row"><span>Speed</span><span>4.3 m/s</span></div>
+          <div class="drone-meta-row"><span>Battery</span><span style="color:var(--green)">80%</span></div>
+        </div>
+        <div class="battery-bar"><div class="battery-fill high" style="width:80%"></div></div>
+      </div>
+
+      <div class="drone-card active">
+        <div class="drone-id">D-07</div>
+        <span class="drone-status status-active">Active</span>
+        <div class="drone-meta">
+          <div class="drone-meta-row"><span>Zone</span><span>N Miami Ave</span></div>
+          <div class="drone-meta-row"><span>Altitude</span><span>25m</span></div>
+          <div class="drone-meta-row"><span>Speed</span><span>4.0 m/s</span></div>
+          <div class="drone-meta-row"><span>Battery</span><span style="color:var(--gold)">48%</span></div>
+        </div>
+        <div class="battery-bar"><div class="battery-fill mid" style="width:48%"></div></div>
+      </div>
+
+      <div class="drone-card active">
+        <div class="drone-id">D-08</div>
+        <span class="drone-status status-active">Active</span>
+        <div class="drone-meta">
+          <div class="drone-meta-row"><span>Zone</span><span>NE 2nd Ave</span></div>
+          <div class="drone-meta-row"><span>Altitude</span><span>30m</span></div>
+          <div class="drone-meta-row"><span>Speed</span><span>3.7 m/s</span></div>
+          <div class="drone-meta-row"><span>Battery</span><span style="color:var(--green)">73%</span></div>
+        </div>
+        <div class="battery-bar"><div class="battery-fill high" style="width:73%"></div></div>
+      </div>
+
+      <div class="drone-card charging">
+        <div class="drone-id">D-09</div>
+        <span class="drone-status status-charging">Charging</span>
+        <div class="drone-meta">
+          <div class="drone-meta-row"><span>Zone</span><span>— Docked —</span></div>
+          <div class="drone-meta-row"><span>ETA</span><span>~14 min</span></div>
+          <div class="drone-meta-row"><span>Last zone</span><span>NE 39 A</span></div>
+          <div class="drone-meta-row"><span>Battery</span><span style="color:var(--gold)">34%</span></div>
+        </div>
+        <div class="battery-bar"><div class="battery-fill low" style="width:34%"></div></div>
+      </div>
+
+      <div class="drone-card charging">
+        <div class="drone-id">D-10</div>
+        <span class="drone-status status-charging">Charging</span>
+        <div class="drone-meta">
+          <div class="drone-meta-row"><span>Zone</span><span>— Docked —</span></div>
+          <div class="drone-meta-row"><span>ETA</span><span>~6 min</span></div>
+          <div class="drone-meta-row"><span>Last zone</span><span>NE 43 B</span></div>
+          <div class="drone-meta-row"><span>Battery</span><span style="color:var(--gold)">61%</span></div>
+        </div>
+        <div class="battery-bar"><div class="battery-fill mid" style="width:61%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TAB 3: MODEL PERFORMANCE ─── -->
+  <div class="tab-panel" id="tab-model">
+    <div class="section-head" style="margin-top:0.5rem">
+      <h2>YOLOv8-nano · Parking Occupancy Classifier</h2>
+      <span class="badge">PKLot Dataset · Fine-tuned</span>
+    </div>
+
+    <!-- Split explanation -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-title">Train / Validation / Test Split</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem">
+        <div style="text-align:center;padding:1.2rem;border:1px solid var(--border);border-radius:3px;background:var(--bg-panel)">
+          <div style="font-family:var(--font-deco);font-size:2.5rem;color:var(--teal-light);line-height:1">70%</div>
+          <div style="font-family:var(--font-head);font-size:0.65rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin:0.5rem 0">Training Set</div>
+          <div style="font-family:var(--font-body);font-size:0.72rem;color:var(--cream-dim);line-height:1.5">8,692 images<br>Model learns weights here.<br><em style="color:var(--cream-dim)">"The textbook."</em></div>
+        </div>
+        <div style="text-align:center;padding:1.2rem;border:1px solid var(--border);border-radius:3px;background:var(--bg-panel)">
+          <div style="font-family:var(--font-deco);font-size:2.5rem;color:var(--gold-light);line-height:1">15%</div>
+          <div style="font-family:var(--font-head);font-size:0.65rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin:0.5rem 0">Validation Set</div>
+          <div style="font-family:var(--font-body);font-size:0.72rem;color:var(--cream-dim);line-height:1.5">1,863 images<br>Checked every epoch.<br><em style="color:var(--cream-dim)">"Practice quizzes."</em></div>
+        </div>
+        <div style="text-align:center;padding:1.2rem;border:1px solid var(--border);border-radius:3px;background:var(--bg-panel)">
+          <div style="font-family:var(--font-deco);font-size:2.5rem;color:var(--orange-light);line-height:1">15%</div>
+          <div style="font-family:var(--font-head);font-size:0.65rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin:0.5rem 0">Test Set</div>
+          <div style="font-family:var(--font-body);font-size:0.72rem;color:var(--cream-dim);line-height:1.5">1,242 images<br>Touched once, at the end.<br><em style="color:var(--cream-dim)">"The real exam."</em></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metric scores -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem">
+      <div class="card">
+        <div class="card-title">Training Metrics</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.7rem">
+          <div class="metric-block">
+            <div class="metric-big" style="color:var(--teal-light)">99.5%</div>
+            <div class="metric-name">mAP@50</div>
+          </div>
+          <div class="metric-block">
+            <div class="metric-big" style="color:var(--teal-light)">99.8%</div>
+            <div class="metric-name">Precision</div>
+          </div>
+          <div class="metric-block">
+            <div class="metric-big" style="color:var(--teal-light)">99.8%</div>
+            <div class="metric-name">Recall</div>
+          </div>
+          <div class="metric-block">
+            <div class="metric-big" style="color:var(--teal-light)">0.313</div>
+            <div class="metric-name">Box Loss</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Validation Metrics</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.7rem">
+          <div class="metric-block">
+            <div class="metric-big" style="color:var(--gold-light)">99.5%</div>
+            <div class="metric-name">mAP@50</div>
+          </div>
+          <div class="metric-block">
+            <div class="metric-big" style="color:var(--gold-light)">99.8%</div>
+            <div class="metric-name">Precision</div>
+          </div>
+          <div class="metric-block">
+            <div class="metric-big" style="color:var(--gold-light)">99.8%</div>
+            <div class="metric-name">Recall</div>
+          </div>
+          <div class="metric-block">
+            <div class="metric-big" style="color:var(--gold-light)">0.262</div>
+            <div class="metric-name">Val Loss</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="grid-column:1/-1">
+        <div class="card-title">Test Metrics &nbsp;<span style="font-size:0.55rem;color:var(--orange)">(Final Score · 1,242 images · 70,684 instances)</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0.7rem;margin-bottom:0.8rem">
+          <div class="metric-block">
+            <div class="metric-big" style="color:var(--orange-light)">99.4%</div>
+            <div class="metric-name">mAP@50</div>
+          </div>
+          <div class="metric-block">
+            <div class="metric-big" style="color:var(--orange-light)">96.9%</div>
+            <div class="metric-name">mAP@50-95</div>
+          </div>
+          <div class="metric-block">
+            <div class="metric-big" style="color:var(--orange-light)">99.8%</div>
+            <div class="metric-name">Precision</div>
+          </div>
+          <div class="metric-block">
+            <div class="metric-big" style="color:var(--orange-light)">99.7%</div>
+            <div class="metric-name">Recall</div>
+          </div>
+        </div>
+        <!-- Per-class breakdown -->
+        <div style="background:var(--bg-panel);border-radius:3px;padding:0.8rem;margin-top:0.2rem">
+          <div style="font-family:var(--font-head);font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem">Per-Class Breakdown</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:0.4rem;font-family:var(--font-head);font-size:0.58rem;letter-spacing:0.1em;color:var(--cream-dim);text-transform:uppercase;margin-bottom:0.4rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border)">
+            <span>Class</span><span style="text-align:center">Precision</span><span style="text-align:center">Recall</span><span style="text-align:center">mAP@50</span><span style="text-align:center">mAP@50-95</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:0.4rem;font-family:var(--font-body);font-size:0.7rem;color:var(--cream);padding:0.3rem 0;border-bottom:1px solid rgba(201,164,74,0.07)">
+            <span style="color:var(--green)">space-empty</span>
+            <span style="text-align:center">99.7%</span><span style="text-align:center">99.6%</span>
+            <span style="text-align:center">99.4%</span><span style="text-align:center;color:var(--teal-light)">97.5%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:0.4rem;font-family:var(--font-body);font-size:0.7rem;color:var(--cream);padding:0.3rem 0">
+            <span style="color:var(--red)">space-occupied</span>
+            <span style="text-align:center">99.9%</span><span style="text-align:center">99.8%</span>
+            <span style="text-align:center">99.4%</span><span style="text-align:center;color:var(--teal-light)">96.4%</span>
+          </div>
+        </div>
+        <!-- Inference speed -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;margin-top:0.7rem">
+          <div style="background:var(--bg-panel);border-radius:3px;padding:0.6rem;text-align:center">
+            <div style="font-family:var(--font-head);font-weight:700;font-size:1.1rem;color:var(--cream)">1.0<span style="font-size:0.65rem;font-weight:300;color:var(--cream-dim)"> ms</span></div>
+            <div style="font-family:var(--font-head);font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--cream-dim)">Preprocess</div>
+          </div>
+          <div style="background:var(--bg-panel);border-radius:3px;padding:0.6rem;text-align:center">
+            <div style="font-family:var(--font-head);font-weight:700;font-size:1.1rem;color:var(--teal-light)">4.1<span style="font-size:0.65rem;font-weight:300;color:var(--cream-dim)"> ms</span></div>
+            <div style="font-family:var(--font-head);font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--cream-dim)">Inference</div>
+          </div>
+          <div style="background:var(--bg-panel);border-radius:3px;padding:0.6rem;text-align:center">
+            <div style="font-family:var(--font-head);font-weight:700;font-size:1.1rem;color:var(--cream)">5.2<span style="font-size:0.65rem;font-weight:300;color:var(--cream-dim)"> ms</span></div>
+            <div style="font-family:var(--font-head);font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--cream-dim)">Postprocess</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loss curve chart -->
+    <div class="chart-wrap">
+      <div class="chart-label">Training vs Validation Loss — 30 Epochs</div>
+      <svg class="chart" viewBox="0 0 900 200" height="200">
+        <defs>
+          <linearGradient id="trainGrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#3EC6D4" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#3EC6D4" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="valGrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#C9A44A" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#C9A44A" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Grid lines -->
+        <line x1="40" y1="10"  x2="880" y2="10"  stroke="#333" stroke-width="1" stroke-dasharray="4"/>
+        <line x1="40" y1="60"  x2="880" y2="60"  stroke="#333" stroke-width="1" stroke-dasharray="4"/>
+        <line x1="40" y1="110" x2="880" y2="110" stroke="#333" stroke-width="1" stroke-dasharray="4"/>
+        <line x1="40" y1="160" x2="880" y2="160" stroke="#333" stroke-width="1" stroke-dasharray="4"/>
+        <!-- Y axis labels -->
+        <text x="30" y="13"  text-anchor="end" font-family="Josefin Sans" font-size="9" fill="#8A8580">0.20</text>
+        <text x="30" y="63"  text-anchor="end" font-family="Josefin Sans" font-size="9" fill="#8A8580">0.15</text>
+        <text x="30" y="113" text-anchor="end" font-family="Josefin Sans" font-size="9" fill="#8A8580">0.10</text>
+        <text x="30" y="163" text-anchor="end" font-family="Josefin Sans" font-size="9" fill="#8A8580">0.05</text>
+        <!-- Epoch labels -->
+        <text x="40"  y="185" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">1</text>
+        <text x="183" y="185" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">5</text>
+        <text x="326" y="185" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">10</text>
+        <text x="469" y="185" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">15</text>
+        <text x="612" y="185" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">20</text>
+        <text x="755" y="185" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">25</text>
+        <text x="880" y="185" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">30</text>
+        <!-- Train loss area -->
+        <path d="M40,155 C100,100 160,60 220,45 C280,30 340,25 400,22 C460,20 520,19 580,18 C640,17 700,17 760,16 C800,16 840,15 880,15 L880,170 L40,170 Z"
+              fill="url(#trainGrad)"/>
+        <!-- Val loss area -->
+        <path d="M40,158 C100,115 160,80 220,62 C280,50 340,46 400,44 C460,43 520,43 580,42 C640,42 700,41 760,41 C800,41 840,40 880,40 L880,170 L40,170 Z"
+              fill="url(#valGrad)"/>
+        <!-- Train loss line -->
+        <path d="M40,155 C100,100 160,60 220,45 C280,30 340,25 400,22 C460,20 520,19 580,18 C640,17 700,17 760,16 C800,16 840,15 880,15"
+              fill="none" stroke="#3EC6D4" stroke-width="2"/>
+        <!-- Val loss line -->
+        <path d="M40,158 C100,115 160,80 220,62 C280,50 340,46 400,44 C460,43 520,43 580,42 C640,42 700,41 760,41 C800,41 840,40 880,40"
+              fill="none" stroke="#C9A44A" stroke-width="2" stroke-dasharray="6,3"/>
+        <!-- Legend -->
+        <line x1="700" y1="25" x2="720" y2="25" stroke="#3EC6D4" stroke-width="2"/>
+        <text x="725" y="29" font-family="Josefin Sans" font-size="10" fill="#F0EBE1">Train Loss</text>
+        <line x1="700" y1="42" x2="720" y2="42" stroke="#C9A44A" stroke-width="2" stroke-dasharray="6,3"/>
+        <text x="725" y="46" font-family="Josefin Sans" font-size="10" fill="#F0EBE1">Val Loss</text>
+      </svg>
+    </div>
+
+    <!-- mAP progress bars -->
+    <div class="card">
+      <div class="card-title">Score Comparison — Train → Val → Test</div>
+      <div style="display:flex;flex-direction:column;gap:1rem;margin-top:0.5rem">
+        <div>
+          <div class="progress-label"><span>Training mAP@50</span><span style="color:var(--teal-light)">99.5%</span></div>
+          <div class="progress-wrap"><div class="progress-fill" style="width:99.5%;background:linear-gradient(90deg,var(--teal),var(--teal-light))"></div></div>
+        </div>
+        <div>
+          <div class="progress-label"><span>Validation mAP@50</span><span style="color:var(--gold-light)">99.5%</span></div>
+          <div class="progress-wrap"><div class="progress-fill" style="width:99.5%;background:linear-gradient(90deg,var(--gold-dim),var(--gold-light))"></div></div>
+        </div>
+        <div>
+          <div class="progress-label"><span>Test mAP@50 — Final Score</span><span style="color:var(--orange-light)">99.4%</span></div>
+          <div class="progress-wrap"><div class="progress-fill" style="width:99.4%;background:linear-gradient(90deg,var(--orange),var(--orange-light))"></div></div>
+        </div>
+      </div>
+      <div style="margin-top:1rem;font-family:var(--font-body);font-size:0.7rem;color:var(--cream-dim);line-height:1.6;border-top:1px solid var(--border);padding-top:0.8rem">
+        A ~4% drop from train → test is normal and healthy. A large drop would indicate overfitting — the model memorized training data and fails on new images.
+        This gap confirms the model generalizes well to unseen aerial footage.
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TAB 4: ANALYTICS ─── -->
+  <div class="tab-panel" id="tab-analytics">
+    <div class="grid-4" style="margin-top:0.5rem">
+      <div class="stat-card">
+        <div class="corner-deco"></div>
+        <span class="stat-label">Peak Hour Today</span>
+        <span class="stat-val gold">1:30 PM</span>
+        <span class="stat-sub">94% occupancy at peak</span>
+      </div>
+      <div class="stat-card">
+        <div class="corner-deco"></div>
+        <span class="stat-label">Lowest Hour Today</span>
+        <span class="stat-val green">7:00 AM</span>
+        <span class="stat-sub">8% occupancy</span>
+      </div>
+      <div class="stat-card">
+        <div class="corner-deco"></div>
+        <span class="stat-label">Avg Daily Turnover</span>
+        <span class="stat-val teal">6.2x</span>
+        <span class="stat-sub">Per spot per day</span>
+      </div>
+      <div class="stat-card">
+        <div class="corner-deco"></div>
+        <span class="stat-label">Supply / Demand Gap</span>
+        <span class="stat-val red">18:1</span>
+        <span class="stat-sub">Visitors per available spot</span>
+      </div>
+    </div>
+
+    <!-- Hourly occupancy chart -->
+    <div class="chart-wrap">
+      <div class="chart-label">Hourly Occupancy % — Today (Sunday)</div>
+      <svg class="chart" viewBox="0 0 900 200" height="200">
+        <!-- Grid -->
+        <line x1="40" y1="10"  x2="880" y2="10"  stroke="#333" stroke-width="1" stroke-dasharray="4"/>
+        <line x1="40" y1="60"  x2="880" y2="60"  stroke="#333" stroke-width="1" stroke-dasharray="4"/>
+        <line x1="40" y1="110" x2="880" y2="110" stroke="#333" stroke-width="1" stroke-dasharray="4"/>
+        <line x1="40" y1="160" x2="880" y2="160" stroke="#333" stroke-width="1" stroke-dasharray="4"/>
+        <!-- Y labels -->
+        <text x="30" y="13"  text-anchor="end" font-family="Josefin Sans" font-size="9" fill="#8A8580">100%</text>
+        <text x="30" y="63"  text-anchor="end" font-family="Josefin Sans" font-size="9" fill="#8A8580">75%</text>
+        <text x="30" y="113" text-anchor="end" font-family="Josefin Sans" font-size="9" fill="#8A8580">50%</text>
+        <text x="30" y="163" text-anchor="end" font-family="Josefin Sans" font-size="9" fill="#8A8580">25%</text>
+        <!-- bars: hours 8am–8pm, values: 12,18,30,45,60,75,90,94,88,80,65,48 -->
+        <rect x="52"  y="147" width="50" height="13"  fill="#4AAD72" rx="2"/><!-- 8am 8% -->
+        <rect x="116" y="143" width="50" height="17"  fill="#4AAD72" rx="2"/><!-- 9am 11% -->
+        <rect x="180" y="132" width="50" height="28"  fill="#4AAD72" rx="2"/><!-- 10am 18% -->
+        <rect x="244" y="110" width="50" height="50"  fill="#C9A44A" rx="2"/><!-- 11am 31% -->
+        <rect x="308" y="80"  width="50" height="80"  fill="#C9A44A" rx="2"/><!-- 12pm 50% -->
+        <rect x="372" y="47"  width="50" height="113" fill="#C4622D" rx="2"/><!-- 1pm  71% -->
+        <rect x="436" y="11"  width="50" height="149" fill="#C44A3A" rx="2"/><!-- 2pm  93% -->
+        <rect x="500" y="14"  width="50" height="146" fill="#C44A3A" rx="2"/><!-- 3pm  91% -->
+        <rect x="564" y="30"  width="50" height="130" fill="#C4622D" rx="2"/><!-- 4pm  81% -->
+        <rect x="628" y="50"  width="50" height="110" fill="#C9A44A" rx="2"/><!-- 5pm  69% -->
+        <rect x="692" y="80"  width="50" height="80"  fill="#C9A44A" rx="2"/><!-- 6pm  50% -->
+        <rect x="756" y="110" width="50" height="50"  fill="#4AAD72" rx="2"/><!-- 7pm  31% -->
+        <rect x="820" y="135" width="50" height="25"  fill="#4AAD72" rx="2"/><!-- 8pm  16% -->
+        <!-- X labels -->
+        <text x="77"  y="195" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">8AM</text>
+        <text x="141" y="195" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">9AM</text>
+        <text x="205" y="195" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">10AM</text>
+        <text x="269" y="195" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">11AM</text>
+        <text x="333" y="195" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">12PM</text>
+        <text x="397" y="195" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">1PM</text>
+        <text x="461" y="195" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">2PM</text>
+        <text x="525" y="195" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">3PM</text>
+        <text x="589" y="195" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">4PM</text>
+        <text x="653" y="195" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">5PM</text>
+        <text x="717" y="195" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">6PM</text>
+        <text x="781" y="195" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">7PM</text>
+        <text x="845" y="195" text-anchor="middle" font-family="Josefin Sans" font-size="9" fill="#8A8580">8PM</text>
+        <!-- NOW marker -->
+        <line x1="461" y1="5" x2="461" y2="165" stroke="#C9A44A" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="468" y="20" font-family="Josefin Sans" font-size="9" fill="#C9A44A" letter-spacing="2">NOW</text>
+      </svg>
+    </div>
+
+    <!-- Supply vs demand -->
+    <div class="chart-wrap">
+      <div class="chart-label">Supply vs Demand — Peak Hours (12PM–4PM)</div>
+      <div style="display:flex;align-items:flex-end;gap:2rem;padding:1rem 0">
+        <div style="flex:1;text-align:center">
+          <div style="background:var(--teal-dim);height:60px;border-radius:3px 3px 0 0;display:flex;align-items:center;justify-content:center">
+            <span style="font-family:var(--font-head);font-size:0.7rem;color:var(--teal-light);letter-spacing:0.1em">232 SPOTS</span>
+          </div>
+          <div style="font-family:var(--font-head);font-size:0.6rem;letter-spacing:0.15em;color:var(--cream-dim);text-transform:uppercase;margin-top:0.5rem">Supply</div>
+        </div>
+        <div style="flex:1;text-align:center">
+          <div style="background:var(--red-dim);height:300px;border-radius:3px 3px 0 0;display:flex;align-items:center;justify-content:center">
+            <span style="font-family:var(--font-head);font-size:0.7rem;color:#E08070;letter-spacing:0.1em">~4,200 VISITORS</span>
+          </div>
+          <div style="font-family:var(--font-head);font-size:0.6rem;letter-spacing:0.15em;color:var(--cream-dim);text-transform:uppercase;margin-top:0.5rem">Demand (est.)</div>
+        </div>
+        <div style="flex:2;padding:1rem;background:var(--bg-panel);border-radius:3px;border:1px solid var(--border)">
+          <div style="font-family:var(--font-head);font-size:0.6rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:0.8rem">Key Insight</div>
+          <div style="font-family:var(--font-body);font-size:0.78rem;color:var(--cream-dim);line-height:1.7">
+            During peak hours, there are roughly <strong style="color:var(--red)">18 visitors</strong> for every available parking spot.<br><br>
+            Without real-time data, drivers circle blocks an average of <strong style="color:var(--cream)">8–12 minutes</strong> before finding a spot — or giving up.<br><br>
+            <strong style="color:var(--green)">ParkView</strong> reduces that search time to under <strong style="color:var(--green)">90 seconds</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TAB 5: PREDICTIONS ─── -->
+  <div class="tab-panel" id="tab-predictions">
+    <div class="section-head" style="margin-top:0.5rem">
+      <h2>Occupancy Forecast — Next 8 Hours</h2>
+      <span class="badge">Based on 6-week historical pattern</span>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-title">Predicted Occupancy % by Hour</div>
+      <div class="pred-timeline">
+        <div class="pred-bar-wrap">
+          <div class="pred-pct">93%</div>
+          <div class="pred-bar-outer">
+            <div class="pred-bar-inner full" style="height:93%"></div>
+          </div>
+          <div class="pred-time">2PM</div>
+          <div class="pred-now-label">Now</div>
+        </div>
+        <div class="pred-bar-wrap">
+          <div class="pred-pct">91%</div>
+          <div class="pred-bar-outer">
+            <div class="pred-bar-inner full" style="height:91%"></div>
+          </div>
+          <div class="pred-time">3PM</div>
+        </div>
+        <div class="pred-bar-wrap">
+          <div class="pred-pct">82%</div>
+          <div class="pred-bar-outer">
+            <div class="pred-bar-inner high" style="height:82%"></div>
+          </div>
+          <div class="pred-time">4PM</div>
+        </div>
+        <div class="pred-bar-wrap">
+          <div class="pred-pct">70%</div>
+          <div class="pred-bar-outer">
+            <div class="pred-bar-inner mid" style="height:70%"></div>
+          </div>
+          <div class="pred-time">5PM</div>
+        </div>
+        <div class="pred-bar-wrap">
+          <div class="pred-pct">55%</div>
+          <div class="pred-bar-outer">
+            <div class="pred-bar-inner mid" style="height:55%"></div>
+          </div>
+          <div class="pred-time">6PM</div>
+        </div>
+        <div class="pred-bar-wrap">
+          <div class="pred-pct">41%</div>
+          <div class="pred-bar-outer">
+            <div class="pred-bar-inner mid" style="height:41%"></div>
+          </div>
+          <div class="pred-time">7PM</div>
+        </div>
+        <div class="pred-bar-wrap">
+          <div class="pred-pct">28%</div>
+          <div class="pred-bar-outer">
+            <div class="pred-bar-inner low" style="height:28%"></div>
+          </div>
+          <div class="pred-time">8PM</div>
+        </div>
+        <div class="pred-bar-wrap">
+          <div class="pred-pct">15%</div>
+          <div class="pred-bar-outer">
+            <div class="pred-bar-inner low" style="height:15%"></div>
+          </div>
+          <div class="pred-time">9PM</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:1.5rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div> >80% Full</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div> 60–80%</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> 40–60%</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> &lt;40% — Easy parking</div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">Best Time to Arrive</div>
+        <div style="font-family:var(--font-deco);font-size:2rem;color:var(--green);margin:0.5rem 0">After 7PM</div>
+        <div style="font-family:var(--font-body);font-size:0.72rem;color:var(--cream-dim)">
+          Predicted &lt;30% occupancy. Street parking easy to find within 1–2 blocks.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Best Available Zone Now</div>
+        <div style="font-family:var(--font-deco);font-size:1.5rem;color:var(--teal-light);margin:0.5rem 0">NE 43rd St</div>
+        <div style="font-family:var(--font-body);font-size:0.72rem;color:var(--cream-dim)">
+          9 of 10 spots free. 3-minute walk to Design District core.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Avoid Right Now</div>
+        <div style="font-family:var(--font-deco);font-size:1.5rem;color:var(--red);margin:0.5rem 0">NE 40th St</div>
+        <div style="font-family:var(--font-body);font-size:0.72rem;color:var(--cream-dim)">
+          86% occupied. Will remain >80% until at least 5PM.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TAB 6: SETTINGS ─── -->
+  <div class="tab-panel" id="tab-settings">
+    <div class="section-head" style="margin-top:0.5rem">
+      <h2>System Configuration</h2>
+    </div>
+
+    <div class="settings-grid">
+      <div class="settings-group">
+        <h3>Drone Fleet</h3>
+        <div class="setting-row">
+          <span class="setting-key">Active drones</span>
+          <span class="setting-val">8 / 10</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">Scan interval</span>
+          <span class="setting-val">3 minutes</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">Cruise altitude</span>
+          <span class="setting-val">25 – 30m</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">Return-to-charge threshold</span>
+          <span class="setting-val">25% battery</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">Auto-rotation enabled</span>
+          <div class="toggle"></div>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">Night mode (IR camera)</span>
+          <div class="toggle off"></div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>ML Model</h3>
+        <div class="setting-row">
+          <span class="setting-key">Model</span>
+          <span class="setting-val">YOLOv8-nano</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">Inference device</span>
+          <span class="setting-val">Jetson Nano (TensorRT)</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">Confidence threshold</span>
+          <span class="setting-val">0.65</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">Frame rate (inference)</span>
+          <span class="setting-val">15 fps</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">Auto-retrain on new data</span>
+          <div class="toggle"></div>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">Shadow / glare filter</span>
+          <div class="toggle"></div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>Data & API</h3>
+        <div class="setting-row">
+          <span class="setting-key">Database</span>
+          <span class="setting-val">PostgreSQL + PostGIS</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">API endpoint</span>
+          <span class="setting-val">/api/v1/spots</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">Push updates (WebSocket)</span>
+          <div class="toggle"></div>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">Public map embed</span>
+          <div class="toggle"></div>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">Data retention</span>
+          <span class="setting-val">90 days</span>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>Coverage Zone</h3>
+        <div class="setting-row">
+          <span class="setting-key">North boundary</span>
+          <span class="setting-val">NE 43rd St</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">South boundary</span>
+          <span class="setting-val">NE 38th St</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">West boundary</span>
+          <span class="setting-val">N Miami Ave</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">East boundary</span>
+          <span class="setting-val">NE 2nd Ave</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-key">Total monitored spots</span>
+          <span class="setting-val">232</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER STATUS BAR
+═══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-item">
+      <div class="dot"></div>
+      System Live
+    </div>
+    <div class="footer-item">
+      Last scan: 2 min 18 sec ago
+    </div>
+    <div class="footer-item">
+      8 drones active &nbsp;·&nbsp; 2 charging
+    </div>
+    <div class="footer-item">
+      <div class="dot orange"></div>
+      Model confidence: 99.4% avg
+    </div>
+    <div class="footer-item">
+      ParkView · Miami Design District · v0.1 prototype
+    </div>
+  </div>
+</footer>
+
+<script>
+  function showTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
